@@ -9,6 +9,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
+import { Link, useLocation } from "react-router-dom"
 import { 
   LayoutDashboard, 
   Users, 
@@ -53,6 +54,8 @@ const menuItems = [
 ]
 
 export function AppSidebar() {
+  const location = useLocation()
+  
   return (
     <Sidebar>
       <SidebarHeader className="border-b border-sidebar-border">
@@ -68,11 +71,11 @@ export function AppSidebar() {
             <SidebarMenu>
               {menuItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild>
-                    <a href={item.url} className="flex items-center gap-2">
+                  <SidebarMenuButton asChild isActive={location.pathname === item.url}>
+                    <Link to={item.url} className="flex items-center gap-2">
                       <item.icon className="h-4 w-4" />
                       <span>{item.title}</span>
-                    </a>
+                    </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
