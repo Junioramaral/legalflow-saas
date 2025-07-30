@@ -1,13 +1,31 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { AppLayout } from "@/components/Layout/AppLayout"
+import { DashboardCards } from "@/components/Dashboard/DashboardCards"
+import { RecentProcesses } from "@/components/Dashboard/RecentProcesses" 
+import { UpcomingDeadlines } from "@/components/Dashboard/UpcomingDeadlines"
 
 const Index = () => {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
+    <AppLayout>
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
+          <p className="text-muted-foreground">
+            Visão geral do seu escritório de advocacia
+          </p>
+        </div>
       </div>
-    </div>
+      
+      <DashboardCards />
+      
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
+        <div className="lg:col-span-4">
+          <RecentProcesses />
+        </div>
+        <div className="lg:col-span-3">
+          <UpcomingDeadlines />
+        </div>
+      </div>
+    </AppLayout>
   );
 };
 
