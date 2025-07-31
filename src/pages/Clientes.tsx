@@ -1,4 +1,5 @@
 import { AppLayout } from "@/components/Layout/AppLayout"
+import { ClientesList } from "@/components/Clientes/ClientesList"
 
 export default function Clientes() {
   return (
@@ -12,11 +13,7 @@ export default function Clientes() {
         </div>
       </div>
       
-      <div className="rounded-lg border bg-card text-card-foreground shadow-sm p-6">
-        <p className="text-muted-foreground">
-          Módulo de clientes em desenvolvimento...
-        </p>
-      </div>
+      <ClientesList />
     </AppLayout>
   )
 }

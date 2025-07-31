@@ -17,7 +17,8 @@ import {
   Calendar, 
   CreditCard, 
   Settings,
-  Scale 
+  Scale,
+  BarChart3
 } from "lucide-react"
 
 const menuItems = [
@@ -45,6 +46,11 @@ const menuItems = [
     title: "Financeiro",
     icon: CreditCard,
     url: "/financeiro",
+  },
+  {
+    title: "Relatórios",
+    icon: BarChart3,
+    url: "/relatorios",
   },
   {
     title: "Configurações",

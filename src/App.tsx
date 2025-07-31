@@ -8,6 +8,7 @@ import Clientes from "./pages/Clientes";
 import Processos from "./pages/Processos";
 import Prazos from "./pages/Prazos";
 import Financeiro from "./pages/Financeiro";
+import Relatorios from "./pages/Relatorios";
 import Configuracoes from "./pages/Configuracoes";
 import NotFound from "./pages/NotFound";
 
@@ -25,6 +26,7 @@ const App = () => (
           <Route path="/processos" element={<Processos />} />
           <Route path="/prazos" element={<Prazos />} />
           <Route path="/financeiro" element={<Financeiro />} />
+          <Route path="/relatorios" element={<Relatorios />} />
           <Route path="/configuracoes" element={<Configuracoes />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

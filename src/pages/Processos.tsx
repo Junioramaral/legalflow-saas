@@ -1,4 +1,5 @@
 import { AppLayout } from "@/components/Layout/AppLayout"
+import { ProcessosList } from "@/components/Processos/ProcessosList"
 
 export default function Processos() {
   return (
@@ -12,11 +13,7 @@ export default function Processos() {
         </div>
       </div>
       
-      <div className="rounded-lg border bg-card text-card-foreground shadow-sm p-6">
-        <p className="text-muted-foreground">
-          Módulo de processos em desenvolvimento...
-        </p>
-      </div>
+      <ProcessosList />
     </AppLayout>
   )
 }

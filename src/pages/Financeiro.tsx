@@ -1,4 +1,5 @@
 import { AppLayout } from "@/components/Layout/AppLayout"
+import { FinanceiroList } from "@/components/Financeiro/FinanceiroList"
 
 export default function Financeiro() {
   return (
@@ -12,11 +13,7 @@ export default function Financeiro() {
         </div>
       </div>
       
-      <div className="rounded-lg border bg-card text-card-foreground shadow-sm p-6">
-        <p className="text-muted-foreground">
-          Módulo financeiro em desenvolvimento...
-        </p>
-      </div>
+      <FinanceiroList />
     </AppLayout>
   )
 }

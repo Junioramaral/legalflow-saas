@@ -1,4 +1,5 @@
 import { AppLayout } from "@/components/Layout/AppLayout"
+import { PrazosList } from "@/components/Prazos/PrazosList"
 
 export default function Prazos() {
   return (
@@ -12,11 +13,7 @@ export default function Prazos() {
         </div>
       </div>
       
-      <div className="rounded-lg border bg-card text-card-foreground shadow-sm p-6">
-        <p className="text-muted-foreground">
-          Módulo de prazos e audiências em desenvolvimento...
-        </p>
-      </div>
+      <PrazosList />
     </AppLayout>
   )
 }
