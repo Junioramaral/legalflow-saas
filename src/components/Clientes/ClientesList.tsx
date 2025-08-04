@@ -15,38 +15,80 @@ export interface Cliente {
   documento: string
   email: string
   telefone: string
-  endereco: string
-  status: "Ativo" | "Inativo"
+  status: "Ativo" | "Inativo" | "Encerrado" | "Negociando"
+  parte: "Autor(a)" | "Reu(a)" | "Reclamante" | "Reclamado"
+  tipoContrato: "Assessoria Juridica Continua" | "Quota Litius(êxito)" | "Valor fixo" | "Por Hora" | "Cobrança" | "Consulta" | "Demanda" | "Contratos"
+  // Endereço
+  cep: string
+  rua: string
+  numero: string
+  complemento: string
+  bairro: string
+  cidade: string
+  estado: string
   createdAt: string
 }
 
-const mockClientes: Cliente[] = [
-  {
-    id: "1",
-    nome: "João Silva",
-    tipo: "PF",
-    documento: "123.456.789-00",
-    email: "joao@email.com",
-    telefone: "(11) 99999-9999",
-    endereco: "Rua A, 123",
-    status: "Ativo",
-    createdAt: "2024-01-15"
-  },
-  {
-    id: "2", 
-    nome: "Empresa XYZ Ltda",
-    tipo: "PJ",
-    documento: "12.345.678/0001-90",
-    email: "contato@xyz.com",
-    telefone: "(11) 3333-3333",
-    endereco: "Av. B, 456",
-    status: "Ativo",
-    createdAt: "2024-01-10"
-  }
-]
-
 export function ClientesList() {
-  const [clientes, setClientes] = useState<Cliente[]>(mockClientes)
+  const [clientes, setClientes] = useState<Cliente[]>([
+    {
+      id: "1",
+      nome: "João Silva Santos",
+      tipo: "PF",
+      documento: "123.456.789-00",
+      email: "joao@email.com",
+      telefone: "(11) 99999-9999",
+      status: "Ativo",
+      parte: "Autor(a)",
+      tipoContrato: "Valor fixo",
+      cep: "01310-100",
+      rua: "Av. Paulista",
+      numero: "1000",
+      complemento: "Apto 101",
+      bairro: "Bela Vista",
+      cidade: "São Paulo",
+      estado: "SP",
+      createdAt: "2024-01-15"
+    },
+    {
+      id: "2",
+      nome: "Empresa ABC Ltda",
+      tipo: "PJ",
+      documento: "12.345.678/0001-90",
+      email: "contato@empresaabc.com",
+      telefone: "(11) 88888-8888",
+      status: "Ativo",
+      parte: "Reclamante",
+      tipoContrato: "Assessoria Juridica Continua",
+      cep: "04038-001",
+      rua: "Rua Vergueiro",
+      numero: "2000",
+      complemento: "Sala 202",
+      bairro: "Vila Mariana",
+      cidade: "São Paulo",
+      estado: "SP",
+      createdAt: "2024-01-20"
+    },
+    {
+      id: "3",
+      nome: "Maria Oliveira",
+      tipo: "PF",
+      documento: "987.654.321-00",
+      email: "maria@email.com",
+      telefone: "(11) 77777-7777",
+      status: "Encerrado",
+      parte: "Reu(a)",
+      tipoContrato: "Quota Litius(êxito)",
+      cep: "05407-002",
+      rua: "Rua Teodoro Sampaio",
+      numero: "500",
+      complemento: "",
+      bairro: "Pinheiros",
+      cidade: "São Paulo",
+      estado: "SP",
+      createdAt: "2024-01-25"
+    }
+  ])
   const [searchTerm, setSearchTerm] = useState("")
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [editingCliente, setEditingCliente] = useState<Cliente | null>(null)
@@ -133,7 +175,9 @@ export function ClientesList() {
                 <TableHead>Nome</TableHead>
                 <TableHead>Tipo</TableHead>
                 <TableHead>Documento</TableHead>
-                <TableHead>Contato</TableHead>
+                <TableHead>Email</TableHead>
+                <TableHead>Telefone</TableHead>
+                <TableHead>Parte</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead>Ações</TableHead>
               </TableRow>
@@ -143,35 +187,41 @@ export function ClientesList() {
                 <TableRow key={cliente.id}>
                   <TableCell className="font-medium">{cliente.nome}</TableCell>
                   <TableCell>
-                    <Badge variant="outline">{cliente.tipo}</Badge>
+                    <Badge variant={cliente.tipo === "PF" ? "default" : "secondary"}>
+                      {cliente.tipo}
+                    </Badge>
                   </TableCell>
                   <TableCell>{cliente.documento}</TableCell>
+                  <TableCell>{cliente.email}</TableCell>
+                  <TableCell>{cliente.telefone}</TableCell>
                   <TableCell>
-                    <div className="text-sm">
-                      <div>{cliente.email}</div>
-                      <div className="text-muted-foreground">{cliente.telefone}</div>
-                    </div>
+                    <Badge variant="outline">
+                      {cliente.parte}
+                    </Badge>
                   </TableCell>
                   <TableCell>
-                    <Badge variant={cliente.status === "Ativo" ? "default" : "secondary"}>
+                    <Badge 
+                      variant={
+                        cliente.status === "Ativo" ? "default" : 
+                        cliente.status === "Negociando" ? "secondary" :
+                        "destructive"
+                      }
+                    >
                       {cliente.status}
                     </Badge>
                   </TableCell>
                   <TableCell>
                     <div className="flex space-x-2">
-                      <Button size="sm" variant="outline">
-                        <Eye className="h-4 w-4" />
-                      </Button>
-                      <Button 
-                        size="sm" 
-                        variant="outline"
+                      <Button
+                        variant="ghost"
+                        size="sm"
                         onClick={() => handleEditCliente(cliente)}
                       >
                         <Edit className="h-4 w-4" />
                       </Button>
-                      <Button 
-                        size="sm" 
-                        variant="outline"
+                      <Button
+                        variant="ghost"
+                        size="sm"
                         onClick={() => handleDeleteCliente(cliente.id)}
                       >
                         <Trash2 className="h-4 w-4" />

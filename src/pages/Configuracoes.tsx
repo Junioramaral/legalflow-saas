@@ -18,6 +18,13 @@ export default function Configuracoes() {
   const handleSave = () => {
     // Aqui será implementada a integração com Supabase
     // para salvar na tabela de advogados (multi-tenant)
+    
+    // Simular salvamento por enquanto
+    console.log("Dados salvos:", userData)
+    
+    // Atualizar estado local (simulando sincronização)
+    setUserData({...userData})
+    
     toast({
       title: "Configurações salvas",
       description: "Suas informações foram atualizadas com sucesso.",
