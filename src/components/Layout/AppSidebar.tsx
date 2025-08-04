@@ -52,18 +52,13 @@ const menuItems = [
     icon: BarChart3,
     url: "/relatorios",
   },
-  {
-    title: "Configurações",
-    icon: Settings,
-    url: "/configuracoes",
-  },
 ]
 
 export function AppSidebar() {
   const location = useLocation()
   
   return (
-    <Sidebar>
+    <Sidebar className="fixed left-0 top-0 h-screen">
       <SidebarHeader className="border-b border-sidebar-border">
         <div className="flex items-center gap-2 p-4">
           <Scale className="h-6 w-6 text-sidebar-primary" />
