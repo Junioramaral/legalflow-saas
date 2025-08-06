@@ -18,14 +18,52 @@ export interface Cliente {
   status: "Ativo" | "Inativo" | "Encerrado" | "Negociando"
   parte: "Autor(a)" | "Reu(a)" | "Reclamante" | "Reclamado"
   tipoContrato: "Assessoria Juridica Continua" | "Quota Litius(êxito)" | "Valor fixo" | "Por Hora" | "Cobrança" | "Consulta" | "Demanda" | "Contratos"
+  
+  // Dados Básicos
+  nomeFantasia?: string // Apenas PJ
+  
+  // Contatos
+  telefoneComercial?: string
+  celular?: string
+  emailCobranca?: string
+  
   // Endereço
   cep: string
   rua: string
   numero: string
-  complemento: string
+  complemento?: string
   bairro: string
   cidade: string
   estado: string
+  pais: string
+  
+  // Campos específicos PF
+  cpf?: string
+  rg?: string
+  orgaoEmissor?: string
+  ufEmissor?: string
+  dataNascimento?: string
+  nacionalidade?: string
+  estadoCivil?: "Solteiro(a)" | "Casado(a)" | "Divorciado(a)" | "Viúvo(a)" | "União Estável"
+  profissao?: string
+  nomeMae?: string
+  nomePai?: string
+  
+  // Campos específicos PJ
+  cnpj?: string
+  inscricaoEstadual?: string
+  inscricaoMunicipal?: string
+  dataFundacao?: string
+  naturezaJuridica?: string
+  atividadePrincipal?: string
+  atividadesSecundarias?: string
+  capitalSocial?: number
+  representanteLegal?: string
+  
+  // Campos adicionais
+  observacoes?: string
+  origemCliente?: "Indicação" | "Website" | "Redes Sociais" | "Evento" | "Outro"
+  
   createdAt: string
 }
 
@@ -48,6 +86,7 @@ export function ClientesList() {
       bairro: "Bela Vista",
       cidade: "São Paulo",
       estado: "SP",
+      pais: "Brasil",
       createdAt: "2024-01-15"
     },
     {
@@ -67,6 +106,7 @@ export function ClientesList() {
       bairro: "Vila Mariana",
       cidade: "São Paulo",
       estado: "SP",
+      pais: "Brasil",
       createdAt: "2024-01-20"
     },
     {
@@ -86,6 +126,7 @@ export function ClientesList() {
       bairro: "Pinheiros",
       cidade: "São Paulo",
       estado: "SP",
+      pais: "Brasil",
       createdAt: "2024-01-25"
     }
   ])
